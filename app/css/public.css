@@ -49,6 +49,10 @@ a{
     color: #333
 }
 
+#menu .card a{
+    display: block;
+}
+
 @media screen and (max-width: 768px) {
     .container {
         width: 95%;
@@ -59,4 +63,8 @@ a{
         margin: 10px 0;
     }
     
+}
+
+.d-none{
+    display: none !important;
 }

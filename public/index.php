@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/../vendor/autoload.php';
 $dadosEmpresa = new App\controles\Empresa;
+$url = __DIR__ . '/page/' ;
+$page = $_GET['page'] ?? '';
 ?>
 
 <!DOCTYPE html>
@@ -34,16 +36,16 @@ $dadosEmpresa = new App\controles\Empresa;
 
         <?php
         if (isset($_GET['page']) && !empty($_GET['page'])) {
-            $url = __DIR__ . '/page/' . $_GET['page'] . '.php';
+            $url .= $_GET['page'] . '.php';
+            $page = $_GET['page'];
             if (!file_exists($url)) {
-                //include_once $url;
-                echo $url;
+                echo 'Nao existe';
             }
         }
         ?>
         <div class="content d-none" id="venda">
             <?php
-            if (file_exists($url) &&  $_GET['page'] === 'venda') {
+            if (file_exists($url) && $page == 'venda') {
                 include_once $url;
             }
             ?>
@@ -51,7 +53,7 @@ $dadosEmpresa = new App\controles\Empresa;
 
         <div class="content d-none" id="comanda">
             <?php
-            if (file_exists($url) &&  $_GET['page'] === 'comanda') {
+            if (file_exists($url) && $page == 'comanda') {
                 include_once $url;
             }
             ?>
@@ -59,7 +61,7 @@ $dadosEmpresa = new App\controles\Empresa;
 
         <div class="content d-none" id="os">
             <?php
-            if (file_exists($url) &&  $_GET['page'] === 'os') {
+            if (file_exists($url) &&  $page == 'os') {
                 include_once $url;
             }
             ?>
@@ -67,15 +69,11 @@ $dadosEmpresa = new App\controles\Empresa;
     </div>
 
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            // Só depois limpa a URL
-            window.history.replaceState({}, "", window.location.pathname);
-        });
-
         const btn = document.querySelectorAll('#menu .card a');
         btn.forEach(click => {
             click.addEventListener('click', e => {
                 e.preventDefault();
+                window.history.replaceState({}, "", `?page=${e.target.getAttribute('href')}`);
                 const selecionou = e.target.getAttribute('href');
                 document.querySelectorAll('.content').forEach(content => {
                     content.classList.add('d-none');
@@ -85,7 +83,7 @@ $dadosEmpresa = new App\controles\Empresa;
         });
     </script>
 
-    <script src="../"></script>
+    <script src="../app/js/index.js"></script>
 </body>
 
 </html>

@@ -53,6 +53,26 @@ a{
     display: block;
 }
 
+.ocupado{
+    color: white !important;
+    background: #dcaa37 !important;
+}
+
+.livre{
+    color: white !important;
+    background: #2d8855 !important;
+}
+
+.reservado{
+    color: white !important;
+    background: #696969 !important;
+}
+
+.mesas{
+    display: flex;
+    flex-wrap: wrap;
+}
+
 @media screen and (max-width: 768px) {
     .container {
         width: 95%;
